@@ -1,0 +1,9 @@
+# Runtime-generated data (created by app.js on first run; delete to reset to sample data)
+data.json
+
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+backend/.env
