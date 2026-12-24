@@ -7,8 +7,5 @@
     "start": "node app.js",
     "dev": "node app.js",
     "build": "echo \"No build step required\""
-  },
-  "engines": {
-    "node": "18.x"
   }
 }
