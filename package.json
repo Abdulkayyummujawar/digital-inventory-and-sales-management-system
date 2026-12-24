@@ -1,0 +1,13 @@
+{
+  "name": "digital-inventory-and-sales-management-system",
+  "version": "1.0.0",
+  "description": "Digital Inventory and Sales Management System",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "engines": {
+    "node": "18.x"
+  }
+}

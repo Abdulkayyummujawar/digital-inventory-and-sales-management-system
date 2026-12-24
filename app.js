@@ -21,7 +21,9 @@ const path = require('path');
 const crypto = require('crypto');
 
 const PORT = process.env.PORT || 3000;
-const DATA_FILE = path.join(__dirname, 'data.json');
+const DATA_FILE = process.env.VERCEL
+  ? '/tmp/data.json'
+  : path.join(__dirname, 'data.json');
 
 /* ---------------- Demo users (presentation only) ---------------- */
 const USERS = [
@@ -106,7 +108,7 @@ function readBody(req) {
 const lowStock = () => db.products.filter(p => p.qty <= p.lowLimit);
 
 /* ---------------- Server: frontend + API ---------------- */
-const server = http.createServer(async (req, res) => {
+async function requestHandler(req, res) {
   const url = new URL(req.url, 'http://localhost');
   const route = url.pathname;
   const method = req.method;
@@ -241,16 +243,22 @@ const server = http.createServer(async (req, res) => {
   }
 
   sendJson(res, 404, { error: 'Not found: ' + route });
-});
+}
 
-server.listen(PORT, () => {
-  console.log('====================================================');
-  console.log(' Digital Inventory and Sales Management System');
-  console.log(' Open in browser:  http://localhost:' + PORT);
-  console.log(' Demo login: owner / shop123   staff / staff123');
-  console.log(' Stop server: Ctrl + C');
-  console.log('====================================================');
-});
+const server = http.createServer(requestHandler);
+
+if (require.main === module) {
+  server.listen(PORT, () => {
+    console.log('====================================================');
+    console.log(' Digital Inventory and Sales Management System');
+    console.log(' Open in browser:  http://localhost:' + PORT);
+    console.log(' Demo login: owner / shop123   staff / staff123');
+    console.log(' Stop server: Ctrl + C');
+    console.log('====================================================');
+  });
+}
+
+module.exports = requestHandler;
 
 /* ============================================================
    FRONTEND (complete animated UI, served at /)
@@ -1047,9 +1055,6 @@ td,.list-row b,.alert-row b,.pick,.totals div b{color:#1a2b1a}
 <section id="loginView">
   <div class="login-wrap">
     <div class="login-hero">
-      <span class="float-chip fc1" aria-hidden="true">🌾 Rice · ₹549</span>
-      <span class="float-chip fc2" aria-hidden="true">🧾 Bill paid · UPI ✓</span>
-      <span class="float-chip fc3" aria-hidden="true">📦 Stock updated</span>
       <div class="logo-badge">🛒</div>
       <h1>Your dukaan,<br><em>fully digital.</em></h1>
       <p>Digital Inventory &amp; Sales Management System for small businesses — stock, billing and sales reports in one place. Works completely offline.</p>
